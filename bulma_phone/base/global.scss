@@ -2,10 +2,12 @@
   --body-overflow-y: auto;
 }
 
+html {
+  background-color: #f9f9f9;
+}
+
 body,
 page {
-  background-color: #f9f9f9;
-
   > :last-child:has(div, view) {
     padding-bottom: max(env(safe-area-inset-bottom), var(--block-spacing));
   }
