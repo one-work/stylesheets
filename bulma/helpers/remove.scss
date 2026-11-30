@@ -1,0 +1,3 @@
+.remove-child:has(> *:empty) {
+  margin-block-end: 0;
+}
