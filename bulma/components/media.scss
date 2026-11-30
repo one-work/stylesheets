@@ -97,12 +97,6 @@ $media-level-2-spacing: 0.5rem !default;
   text-align: inherit;
 }
 
-@include mx.mobile {
-  .media-content {
-    overflow-x: auto;
-  }
-}
-
 .medias {
   @include cv.register-vars(
     (
