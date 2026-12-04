@@ -1,3 +1,5 @@
+@use '../utilities/css-variables' as cv;
+
 #admin_menu {
   overflow-y: scroll;
   scrollbar-width: none;
@@ -46,9 +48,13 @@
     overflow-y: scroll;
     background-color: transparent;
 
-    .menu-item:not(.is-active),
-    .menu-list a:not(.is-active) {
-      background-color: transparent;
+    .menu-item:hover,
+    .menu-item:active {
+      background-color: hsl(
+        #{cv.getVar("menu-item-h")},
+        #{cv.getVar("menu-item-s")},
+        calc(#{cv.getVar("menu-item-background-l")} + #{cv.getVar("menu-item-background-l-delta")})
+      );
     }
 
     .cell:not(.is-active) {
