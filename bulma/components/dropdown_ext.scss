@@ -35,3 +35,16 @@
     }
   }
 }
+
+// 弹出菜单内容区只需要一条规则：关闭 fixed-grid 的 inline-size 收敛。
+//
+// 根因：.fixed-grid 上的 container-type: inline-size 会启用 inline-size
+// containment，元素的固有宽度被视为 0，弹层无法被内容撑开，停在
+// .dropdown-menu 的 min-width 12rem 上，按钮因此溢出。
+// 列数由 has-N-cols 固定写死，不依赖容器查询，关闭没有副作用。
+//
+// 不需要 width: max-content：关闭收敛后 fixed 元素的 shrink-to-fit
+// 就能正确按内容计算宽度；也不需要 max-width 或 JS 里的宽度补偿。
+.dropdown-menu .fixed-grid {
+  container-type: normal;
+}
